@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mix analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Jazz mixing study</p>
+      <h1>Stereo analyzer</h1>
+      <p class="lede">Load finished stereo mixes, tag each one, and measure it against the unprocessed sum. Gain matching uses ITU-R BS.1770 and does not limit the audio.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Add audio</h2>
+      <form id="scan-form">
+        <label for="folder">Folder on this computer</label>
+        <div class="row">
+          <input id="folder" name="folder" type="text" placeholder="/path/to/mixes" autocomplete="off">
+          <button type="submit">Load folder</button>
+        </div>
+      </form>
+      <form id="upload-form">
+        <label for="files">Or choose files</label>
+        <div class="row">
+          <input id="files" name="files" type="file" accept=".wav,.aiff,.aif,.flac,.mp3,audio/*" multiple>
+          <button type="submit">Add files</button>
+        </div>
+      </form>
+      <p id="load-error" class="error" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Tag each file</h2>
+      <p>Mark exactly one file as the baseline. That file is the unprocessed sum, and its condition must be Sum. Other mixes are scored as a deviation from it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Baseline</th>
+              <th>File</th>
+              <th>Condition</th>
+              <th>Engineer</th>
+              <th>Extra tags</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tracks"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty">No files yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Analyze</h2>
+      <label for="output">Output folder</label>
+      <input id="output" type="text" value="" placeholder="Leave blank to save in the project output folder">
+      <div class="row actions">
+        <button id="analyze" type="button">Run analysis</button>
+        <span id="status"></span>
+      </div>
+      <p id="analyze-error" class="error" hidden></p>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <h2>Results</h2>
+      <div id="downloads" class="downloads"></div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

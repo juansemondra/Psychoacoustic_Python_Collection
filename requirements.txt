@@ -1,0 +1,4 @@
+essentia==2.1b6.dev1438
+numpy==2.5.5
+matplotlib==3.11.2
+flask==3.1.3
